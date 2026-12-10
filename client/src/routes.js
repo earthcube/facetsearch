@@ -54,6 +54,12 @@ export function createRouter() {
       },
       // old bookmarks: the landing page now lives at the root
       { path: "/landing", redirect: "/" },
+      // old links (#/search?q=...) used to render an empty page: send them to
+      // the current search view and keep the query string (#338)
+      {
+        path: "/search",
+        redirect: (to) => ({ path: "/search2/", query: to.query }),
+      },
       // {path:'/search/?q=:q',name:'Search',component:Search,props:true},
       // {path:'/dataset/?o=id',name:'dataset',component:dataset,props:true,},
       {
@@ -108,8 +114,9 @@ export function createRouter() {
       { path: "/collection", name: "collection", component: collection },
 
       { path: "/config", name: "configuration", component: configuration },
-      // catch all case
-      //  {path: '*'},
+      // catch all case: unknown paths go to the landing page instead of a
+      // blank view (#338)
+      { path: "/:pathMatch(.*)*", redirect: "/" },
     ],
     scrollBehavior() {
       return { x: 0, y: 0 };
