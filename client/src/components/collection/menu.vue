@@ -2,18 +2,16 @@
   <div>
     <b-button v-b-toggle="'accordion_text_' + cartMenu.type" block squared>
       {{ cartMenu.title }}
-      <b-icon
-        icon="square"
+      <b-icon-square
         class="when-open"
         scale="0.8"
         aria-hidden="true"
-      ></b-icon>
-      <b-icon
-        icon="plus-square"
+      ></b-icon-square>
+      <b-icon-plus-square
         class="when-closed"
         scale="0.8"
         aria-hidden="true"
-      ></b-icon>
+      ></b-icon-plus-square>
     </b-button>
 
     <b-collapse

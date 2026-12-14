@@ -46,7 +46,7 @@
         AI-generated metadata
       </b-badge>
       <b-badge variant="data" class="result-badge mr-1">
-        <b-icon class="mr-1" icon="server"></b-icon>
+        <b-icon-server class="mr-1"></b-icon-server>
         {{ result.resourceType || "data" }}
       </b-badge>
       <b-badge
@@ -59,7 +59,7 @@
       </b-badge>
 
       <b-badge v-if="connectedTools" variant="tool" class="result-badge mr-1">
-        <b-icon class="mr-1" icon="tools"></b-icon>Connected Tools
+        <b-icon-tools class="mr-1"></b-icon-tools>Connected Tools
       </b-badge>
       <b-spinner v-if="connectedTools === undefined" size="small" />
 

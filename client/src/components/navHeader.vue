@@ -5,7 +5,7 @@
       <!-- only show the back arrow on certain pages and ONLY on small or medium sized devices -->
       <b-navbar-nav v-show="showBackButton()" class="d-lg-none">
         <b-nav-item class="mr-2" @click="$router.back()"
-          ><b-btn variant="outline-primary"><b-icon icon="arrow-left" /></b-btn
+          ><b-btn variant="outline-primary"><b-icon-arrow-left /></b-btn
         ></b-nav-item>
       </b-navbar-nav>
 

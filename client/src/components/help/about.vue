@@ -190,8 +190,8 @@ in case more intro paragraph text is needed
                         </b-collapse>
 
                         <div class="mt-3">
-                            <b-icon icon="caret-down-fill" scale="1" class="when_open"></b-icon>
-                            <b-icon icon="caret-up-fill" scale="1" class="when_closed"></b-icon>
+                            <b-icon-caret-down-fill scale="1" class="when_open"></b-icon-caret-down-fill>
+                            <b-icon-caret-up-fill scale="1" class="when_closed"></b-icon-caret-up-fill>
                         </div>
                     </b-card-text>
 -->
