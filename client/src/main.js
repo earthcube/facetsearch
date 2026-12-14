@@ -6,6 +6,9 @@ import { BootstrapVue, IconsPlugin } from "bootstrap-vue";
 import "bootstrap/dist/css/bootstrap.css";
 import "bootstrap-vue/dist/bootstrap-vue.css";
 import "bootstrap-vue/dist/bootstrap-vue-icons.min.css";
+// Font Awesome CSS for the <i class="fas fa-..."> icons (search clear button, facet chevrons)
+import "@fortawesome/fontawesome-free/css/fontawesome.min.css";
+import "@fortawesome/fontawesome-free/css/solid.min.css";
 import localForage from "localforage";
 import App from "./App.vue";
 import { storeRemoteConfig as createStore } from "./state.js";

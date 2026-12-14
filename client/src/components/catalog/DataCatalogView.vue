@@ -53,12 +53,12 @@
 
         <div class="badges mt-2">
           <b-badge variant="data" class="result-badge mr-1">
-            <b-icon class="mr-1" icon="server"></b-icon>
+            <b-icon-server class="mr-1"></b-icon-server>
             {{ totalCount.toLocaleString() }}
             {{ totalCount === 1 ? "dataset" : "datasets" }}
           </b-badge>
           <b-badge v-if="catalog.dateCreated" variant="light" class="result-badge mr-1">
-            <b-icon class="mr-1" icon="clock"></b-icon>
+            <b-icon-clock class="mr-1"></b-icon-clock>
             generated {{ catalog.dateCreated }}
           </b-badge>
         </div>

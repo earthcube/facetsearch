@@ -18,13 +18,12 @@
         <div class="metadata">
           <div class="label">Type</div>
           <div class="value">
-            <b-icon
+            <b-icon-tools
               font-scale="2"
               class="mr-1"
               shift-v="-2"
-              :icon="'tool' == 'data' ? 'server' : 'tools'"
-              :variant="'tool' == 'data' ? 'data' : 'tool'"
-            ></b-icon>
+              variant="tool"
+            ></b-icon-tools>
             <b-badge variant="tool" class="mr-1 mb-1">Tool</b-badge>
             <b-badge
               v-for="t in mapping.types"

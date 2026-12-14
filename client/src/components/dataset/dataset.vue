@@ -62,9 +62,11 @@
                 AI-generated metadata
               </b-badge>
             </div>
-            <b-icon
-              :icon="
-                collapsedIndices.includes(index) ? 'chevron-down' : 'chevron-up'
+            <component
+              :is="
+                collapsedIndices.includes(index)
+                  ? 'b-icon-chevron-down'
+                  : 'b-icon-chevron-up'
               "
             />
           </b-card-header>
@@ -99,13 +101,12 @@
                   <div class="metadata">
                     <div class="label">Type</div>
                     <div class="value">
-                      <b-icon
+                      <b-icon-server
                         font-scale="2"
                         class="mr-1"
                         shift-v="-2"
-                        :icon="'data' == 'data' ? 'server' : 'tools'"
-                        :variant="'data' == 'data' ? 'data' : 'tool'"
-                      ></b-icon>
+                        variant="data"
+                      ></b-icon-server>
                       <b-badge variant="data" class="mr-1 mb-1">Data</b-badge>
                     </div>
                   </div>
