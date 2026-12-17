@@ -159,7 +159,7 @@
 
                   <div v-if="mapping.start_datetime" class="metadata">
                     <div class="label">Start Date</div>
-                    <div class="va]lue">{{ mapping.start_datetime }}</div>
+                    <div class="value">{{ mapping.start_datetime }}</div>
                   </div>
 
                   <div v-if="mapping.end_datetime" class="metadata">
@@ -409,7 +409,7 @@ import {
   schemaItem,
   frameJsonLD,
   matchesSchemaType,
-  formatDateToYYYYMMDD,
+  getTemporalRange,
   getFirstDisplayScalar,
 } from "../../api/jsonldObject";
 import VueJsonPretty from "vue-json-pretty";
@@ -902,12 +902,9 @@ export default {
 
           mapping.s_landingpage = schemaItem("description", dataset);
           mapping.updated = schemaItem("updated", dataset);
-          mapping.start_datetime = formatDateToYYYYMMDD(
-            schemaItem("start_datetime", dataset)
-          );
-          mapping.end_datetime = formatDateToYYYYMMDD(
-            schemaItem("end_datetime", dataset)
-          );
+          const temporalRange = getTemporalRange(dataset);
+          mapping.start_datetime = temporalRange.start;
+          mapping.end_datetime = temporalRange.end;
 
           mapping.s_downloads = getDistributions(
             mapping.s_distribution,
