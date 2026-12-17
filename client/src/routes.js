@@ -111,8 +111,14 @@ export function createRouter() {
       // catch all case
       //  {path: '*'},
     ],
-    scrollBehavior() {
-      return { x: 0, y: 0 };
+    // Vue Router 4 uses { top, left }; the old { x, y } form is ignored.
+    scrollBehavior(to, from, savedPosition) {
+      // Back/forward: return to where the user was.
+      if (savedPosition) return savedPosition;
+      // Same page with a new query (facets, sort, paging): keep the scroll position;
+      // Search2 scrolls the results itself when the page changes.
+      if (to.path === from.path) return false;
+      return { top: 0 };
     },
   });
 
