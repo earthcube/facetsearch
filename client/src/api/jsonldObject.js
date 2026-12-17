@@ -359,12 +359,47 @@ const getDistributions = function (s_distribution) {
   return dedupeDistributionDownloads(downloads);
 };
 
-const formatDateToYYYYMMDD = function (dateString) {
-  const date = new Date(dateString);
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0"); // Month is 0-based
-  const day = String(date.getDate()).padStart(2, "0");
+// Placeholder values seen in harvested JSON-LD (e.g. temporalCoverage "None/None").
+const EMPTY_DATE_TOKENS = new Set(["", "none", "null", "unknown", ".."]);
+
+/**
+ * Format a date value for display as YYYY-MM-DD.
+ * Returns "" for missing, placeholder or unparseable values so callers can hide the row.
+ * ISO dates are kept as written (no timezone shift); year or year-month precision is kept.
+ */
+const formatDateToYYYYMMDD = function (value) {
+  if (value === null || value === undefined) return "";
+  const s = String(value).trim();
+  if (EMPTY_DATE_TOKENS.has(s.toLowerCase())) return "";
+  const iso = s.match(/^\d{4}(-\d{2}){0,2}(?=$|[T\s])/);
+  if (iso) return iso[0];
+  const date = new Date(s);
+  if (Number.isNaN(date.getTime())) return "";
+  const year = date.getUTCFullYear();
+  const month = String(date.getUTCMonth() + 1).padStart(2, "0");
+  const day = String(date.getUTCDate()).padStart(2, "0");
   return `${year}-${month}-${day}`;
+};
+
+/**
+ * Start and end date of a dataset for display.
+ * Uses start_datetime/end_datetime (STAC-style, e.g. ecological forecasts), then
+ * startDate/endDate, then the schema.org temporalCoverage ISO interval ("start/end").
+ */
+const getTemporalRange = function (json_compacted) {
+  const pick = (name) =>
+    formatDateToYYYYMMDD(getFirstDisplayScalar(schemaItem(name, json_compacted)));
+  let start = pick("start_datetime") || pick("startDate");
+  let end = pick("end_datetime") || pick("endDate");
+  if (!start && !end) {
+    const tc = getFirstDisplayScalar(schemaItem("temporalCoverage", json_compacted));
+    if (tc) {
+      const [from, to] = String(tc).split("/");
+      start = formatDateToYYYYMMDD(from);
+      end = formatDateToYYYYMMDD(to);
+    }
+  }
+  return { start, end };
 };
 
 const makeLinkObj = function (obj_dist) {
@@ -467,5 +502,6 @@ export {
   makeLinkObj,
   matchDistributions,
   formatDateToYYYYMMDD,
+  getTemporalRange,
   getFirstDisplayScalar,
 };
